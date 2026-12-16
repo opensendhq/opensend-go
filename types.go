@@ -30,6 +30,7 @@ type EmailsSendInputAttachments struct {
 	Content     *string `json:"content,omitzero"`
 	Path        *string `json:"path,omitzero"`
 	ContentType *string `json:"contentType,omitzero"`
+	ContentID   *string `json:"contentId,omitzero"`
 }
 
 type EmailsSendOutput struct {
@@ -61,6 +62,7 @@ type EmailsSendOutputAttachments struct {
 	Filename    string  `json:"filename"`
 	ContentType *string `json:"contentType"`
 	Size        *int64  `json:"size"`
+	ContentID   *string `json:"contentId"`
 }
 
 type EmailsSendOutputAutomation struct {
@@ -154,6 +156,7 @@ type EmailsUpdateOutputAttachments struct {
 	Filename    string  `json:"filename"`
 	ContentType *string `json:"contentType"`
 	Size        *int64  `json:"size"`
+	ContentID   *string `json:"contentId"`
 }
 
 type EmailsUpdateOutputAutomation struct {
@@ -197,6 +200,7 @@ type EmailsCancelOutputAttachments struct {
 	Filename    string  `json:"filename"`
 	ContentType *string `json:"contentType"`
 	Size        *int64  `json:"size"`
+	ContentID   *string `json:"contentId"`
 }
 
 type EmailsCancelOutputAutomation struct {
@@ -240,6 +244,7 @@ type EmailsGetOutputAttachments struct {
 	Filename    string  `json:"filename"`
 	ContentType *string `json:"contentType"`
 	Size        *int64  `json:"size"`
+	ContentID   *string `json:"contentId"`
 }
 
 type EmailsGetOutputAutomation struct {
@@ -289,6 +294,10 @@ type EmailsListOutputData struct {
 	TopicID     *string  `json:"topicId"`
 	ScheduledAt *string  `json:"scheduledAt"`
 	CreatedAt   string   `json:"createdAt"`
+}
+
+func (page *EmailsListOutput) listPage() listPage[EmailsListOutputData] {
+	return listPage[EmailsListOutputData]{name: "Emails.List", items: page.Data, more: page.HasMore}
 }
 
 type BroadcastsCreateInput struct {
@@ -772,6 +781,7 @@ type BroadcastsTestOutputAttachments struct {
 	Filename    string  `json:"filename"`
 	ContentType *string `json:"contentType"`
 	Size        *int64  `json:"size"`
+	ContentID   *string `json:"contentId"`
 }
 
 type BroadcastsTestOutputAutomation struct {
@@ -1002,6 +1012,10 @@ type BroadcastsListOutputDataDesignBody struct {
 	Stack       *bool          `json:"stack,omitzero"`
 }
 
+func (page *BroadcastsListOutput) listPage() listPage[BroadcastsListOutputData] {
+	return listPage[BroadcastsListOutputData]{name: "Broadcasts.List", items: page.Data, more: page.HasMore}
+}
+
 type BroadcastsRemoveOutput struct {
 	Object  string `json:"object"`
 	ID      string `json:"id"`
@@ -1049,6 +1063,10 @@ type AudiencesListOutputData struct {
 	Subscribed   int64  `json:"subscribed"`
 	Unsubscribed int64  `json:"unsubscribed"`
 	CreatedAt    string `json:"createdAt"`
+}
+
+func (page *AudiencesListOutput) listPage() listPage[AudiencesListOutputData] {
+	return listPage[AudiencesListOutputData]{name: "Audiences.List", items: page.Data, more: page.HasMore}
 }
 
 type AudiencesGetOutput struct {
@@ -1387,6 +1405,10 @@ type TemplatesListOutputDataDesignBody struct {
 	Theme       *string        `json:"theme,omitzero"`
 	LineNumbers *bool          `json:"lineNumbers,omitzero"`
 	Stack       *bool          `json:"stack,omitzero"`
+}
+
+func (page *TemplatesListOutput) listPage() listPage[TemplatesListOutputData] {
+	return listPage[TemplatesListOutputData]{name: "Templates.List", items: page.Data, more: page.HasMore}
 }
 
 type TemplatesUpdateInput struct {
@@ -1746,6 +1768,7 @@ type TemplatesTestOutputAttachments struct {
 	Filename    string  `json:"filename"`
 	ContentType *string `json:"contentType"`
 	Size        *int64  `json:"size"`
+	ContentID   *string `json:"contentId"`
 }
 
 type TemplatesTestOutputAutomation struct {
@@ -1902,6 +1925,10 @@ type TemplatesVersionsOutputData struct {
 	Subject     string `json:"subject"`
 	PublishedAt string `json:"publishedAt"`
 	Live        bool   `json:"live"`
+}
+
+func (page *TemplatesVersionsOutput) listPage() listPage[TemplatesVersionsOutputData] {
+	return listPage[TemplatesVersionsOutputData]{name: "Templates.Versions", items: page.Data, more: page.HasMore}
 }
 
 type TemplatesVersionInput struct {
@@ -2064,6 +2091,10 @@ type TemplatesStartersOutputData struct {
 	Subject      string   `json:"subject"`
 	Styles       []string `json:"styles"`
 	DefaultStyle string   `json:"defaultStyle"`
+}
+
+func (page *TemplatesStartersOutput) listPage() listPage[TemplatesStartersOutputData] {
+	return listPage[TemplatesStartersOutputData]{name: "Templates.Starters", items: page.Data, more: page.HasMore}
 }
 
 type TemplatesStarterInput struct {
@@ -4838,6 +4869,10 @@ type AutomationsListOutputDataStats struct {
 	LastRunAt *string `json:"lastRunAt"`
 }
 
+func (page *AutomationsListOutput) listPage() listPage[AutomationsListOutputData] {
+	return listPage[AutomationsListOutputData]{name: "Automations.List", items: page.Data, more: page.HasMore}
+}
+
 type AutomationsRemoveOutput struct {
 	Object  string `json:"object"`
 	ID      string `json:"id"`
@@ -4933,6 +4968,10 @@ type AutomationsVersionsOutputDataSettingsFrequencyCap struct {
 	Unit   string `json:"unit"`
 	Scope  string `json:"scope"`
 	Action string `json:"action"`
+}
+
+func (page *AutomationsVersionsOutput) listPage() listPage[AutomationsVersionsOutputData] {
+	return listPage[AutomationsVersionsOutputData]{name: "Automations.Versions", items: page.Data, more: page.HasMore}
 }
 
 type AutomationsVersionInput struct {
@@ -5798,6 +5837,10 @@ type RunsListOutputData struct {
 	FinishedAt   *string `json:"finishedAt"`
 }
 
+func (page *RunsListOutput) listPage() listPage[RunsListOutputData] {
+	return listPage[RunsListOutputData]{name: "Runs.List", items: page.Data, more: page.HasMore}
+}
+
 type RunsGetInput struct {
 	AutomationID string `json:"automationId"`
 }
@@ -5961,6 +6004,10 @@ type EventsListOutputData struct {
 	CreatedAt      string            `json:"createdAt"`
 }
 
+func (page *EventsListOutput) listPage() listPage[EventsListOutputData] {
+	return listPage[EventsListOutputData]{name: "Events.List", items: page.Data, more: page.HasMore}
+}
+
 type EventsGetOutput struct {
 	Object         string                  `json:"object"`
 	ID             string                  `json:"id"`
@@ -6063,6 +6110,7 @@ type MetricsInspectInput struct {
 	Range     *string `json:"range,omitzero"`
 	From      *string `json:"from,omitzero"`
 	To        *string `json:"to,omitzero"`
+	Timezone  *string `json:"timezone,omitzero"`
 	Grain     *string `json:"grain,omitzero"`
 	Sender    *string `json:"sender,omitzero"`
 	Recipient *string `json:"recipient,omitzero"`
@@ -6075,6 +6123,7 @@ type MetricsInspectOutput struct {
 	From       string                           `json:"from"`
 	To         string                           `json:"to"`
 	Grain      string                           `json:"grain"`
+	Timezone   *string                          `json:"timezone"`
 	Totals     MetricsInspectOutputTotals       `json:"totals"`
 	Series     []MetricsInspectOutputSeries     `json:"series"`
 	Kinds      []MetricsInspectOutputKinds      `json:"kinds"`
@@ -6306,6 +6355,10 @@ type DomainsListOutputDataEvents struct {
 	Detail string `json:"detail"`
 }
 
+func (page *DomainsListOutput) listPage() listPage[DomainsListOutputData] {
+	return listPage[DomainsListOutputData]{name: "Domains.List", items: page.Data, more: page.HasMore}
+}
+
 type DomainsUpdateInput struct {
 	OpenTracking  *bool `json:"openTracking,omitzero"`
 	ClickTracking *bool `json:"clickTracking,omitzero"`
@@ -6520,6 +6573,10 @@ type APIKeysListOutputData struct {
 	CreatedAt  string  `json:"createdAt"`
 }
 
+func (page *APIKeysListOutput) listPage() listPage[APIKeysListOutputData] {
+	return listPage[APIKeysListOutputData]{name: "APIKeys.List", items: page.Data, more: page.HasMore}
+}
+
 type APIKeysRemoveOutput struct {
 	Object  string `json:"object"`
 	ID      string `json:"id"`
@@ -6572,6 +6629,10 @@ type WebhooksListOutputData struct {
 	LastDeliveryAt *string  `json:"lastDeliveryAt"`
 	LastStatus     *int64   `json:"lastStatus"`
 	CreatedAt      string   `json:"createdAt"`
+}
+
+func (page *WebhooksListOutput) listPage() listPage[WebhooksListOutputData] {
+	return listPage[WebhooksListOutputData]{name: "Webhooks.List", items: page.Data, more: page.HasMore}
 }
 
 type WebhooksUpdateInput struct {
@@ -6628,6 +6689,27 @@ type WebhooksDeliveriesOutput struct {
 }
 
 type WebhooksDeliveriesOutputData struct {
+	Object        string  `json:"object"`
+	ID            string  `json:"id"`
+	WebhookID     string  `json:"webhookId"`
+	Type          string  `json:"type"`
+	State         string  `json:"state"`
+	Status        int64   `json:"status"`
+	Attempts      int64   `json:"attempts"`
+	Error         string  `json:"error"`
+	NextAttemptAt *string `json:"nextAttemptAt"`
+	CreatedAt     string  `json:"createdAt"`
+}
+
+func (page *WebhooksDeliveriesOutput) listPage() listPage[WebhooksDeliveriesOutputData] {
+	return listPage[WebhooksDeliveriesOutputData]{name: "Webhooks.Deliveries", items: page.Data, more: page.HasMore}
+}
+
+type WebhooksRedeliverInput struct {
+	DeliveryID string `json:"deliveryId"`
+}
+
+type WebhooksRedeliverOutput struct {
 	Object        string  `json:"object"`
 	ID            string  `json:"id"`
 	WebhookID     string  `json:"webhookId"`
@@ -6765,6 +6847,10 @@ type ImportsListOutputDataReportNotes struct {
 	DomainID *string `json:"domainId"`
 }
 
+func (page *ImportsListOutput) listPage() listPage[ImportsListOutputData] {
+	return listPage[ImportsListOutputData]{name: "Imports.List", items: page.Data, more: page.HasMore}
+}
+
 type ImportsCancelOutput struct {
 	Object     string                      `json:"object"`
 	ID         string                      `json:"id"`
@@ -6862,6 +6948,10 @@ type ImagesListOutputData struct {
 	Reason    *string `json:"reason"`
 	CreatedAt string  `json:"createdAt"`
 	UpdatedAt string  `json:"updatedAt"`
+}
+
+func (page *ImagesListOutput) listPage() listPage[ImagesListOutputData] {
+	return listPage[ImagesListOutputData]{name: "Images.List", items: page.Data, more: page.HasMore}
 }
 
 type ImagesGetOutput struct {
@@ -6995,6 +7085,10 @@ type ContactsListOutputData struct {
 	UpdatedAt         string            `json:"updatedAt"`
 }
 
+func (page *ContactsListOutput) listPage() listPage[ContactsListOutputData] {
+	return listPage[ContactsListOutputData]{name: "Contacts.List", items: page.Data, more: page.HasMore}
+}
+
 type ContactsGetOutput struct {
 	Object            string            `json:"object"`
 	ID                string            `json:"id"`
@@ -7080,6 +7174,10 @@ type ContactPropertiesListOutputData struct {
 	CreatedAt string `json:"createdAt"`
 }
 
+func (page *ContactPropertiesListOutput) listPage() listPage[ContactPropertiesListOutputData] {
+	return listPage[ContactPropertiesListOutputData]{name: "ContactProperties.List", items: page.Data, more: page.HasMore}
+}
+
 type ContactPropertiesGetOutput struct {
 	Object    string `json:"object"`
 	ID        string `json:"id"`
@@ -7153,6 +7251,10 @@ type TopicsListOutputData struct {
 	Subscription        *string `json:"subscription"`
 	CreatedAt           string  `json:"createdAt"`
 	UpdatedAt           string  `json:"updatedAt"`
+}
+
+func (page *TopicsListOutput) listPage() listPage[TopicsListOutputData] {
+	return listPage[TopicsListOutputData]{name: "Topics.List", items: page.Data, more: page.HasMore}
 }
 
 type TopicsGetOutput struct {
@@ -7230,6 +7332,10 @@ type SuppressionsListOutputData struct {
 	CreatedAt string  `json:"createdAt"`
 }
 
+func (page *SuppressionsListOutput) listPage() listPage[SuppressionsListOutputData] {
+	return listPage[SuppressionsListOutputData]{name: "Suppressions.List", items: page.Data, more: page.HasMore, next: page.Next}
+}
+
 type SuppressionsRemoveOutput struct {
 	Object  string `json:"object"`
 	ID      string `json:"id"`
@@ -7279,6 +7385,10 @@ type InboundListOutputDataFiles struct {
 	Reason      *string `json:"reason"`
 	ContentID   *string `json:"contentId"`
 	Disposition *string `json:"disposition"`
+}
+
+func (page *InboundListOutput) listPage() listPage[InboundListOutputData] {
+	return listPage[InboundListOutputData]{name: "Inbound.List", items: page.Data, more: page.HasMore}
 }
 
 type InboundGetOutput struct {
@@ -7444,6 +7554,10 @@ type LogsListOutputDataError struct {
 type LogsListOutputDataResource struct {
 	Object string `json:"object"`
 	ID     string `json:"id"`
+}
+
+func (page *LogsListOutput) listPage() listPage[LogsListOutputData] {
+	return listPage[LogsListOutputData]{name: "Logs.List", items: page.Data, more: page.HasMore}
 }
 
 type LogsGetOutput struct {
@@ -7682,6 +7796,10 @@ type MembersListOutputData struct {
 	CreatedAt     string  `json:"createdAt"`
 }
 
+func (page *MembersListOutput) listPage() listPage[MembersListOutputData] {
+	return listPage[MembersListOutputData]{name: "Members.List", items: page.Data, more: page.HasMore}
+}
+
 type MembersUpdateInput struct {
 	Role   *string `json:"role,omitzero"`
 	Resend *bool   `json:"resend,omitzero"`
@@ -7718,6 +7836,24 @@ type ServerGetOutput struct {
 type ServerGetOutputLimits struct {
 	ID    string `json:"id"`
 	Limit *int64 `json:"limit"`
+}
+
+type ServerInspectOutput struct {
+	Object       string                   `json:"object"`
+	Way          *string                  `json:"way"`
+	Running      *string                  `json:"running"`
+	Key          bool                     `json:"key"`
+	OpenEmailKey bool                     `json:"openEmailKey"`
+	Engine       bool                     `json:"engine"`
+	Domains      *int64                   `json:"domains"`
+	SMTP         *ServerInspectOutputSMTP `json:"smtp"`
+}
+
+type ServerInspectOutputSMTP struct {
+	Host      string  `json:"host"`
+	Port      *int64  `json:"port"`
+	PlainHost *string `json:"plainHost"`
+	PlainPort *int64  `json:"plainPort"`
 }
 
 type AccountGetOutput struct {

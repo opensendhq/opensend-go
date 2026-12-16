@@ -428,6 +428,10 @@ func (r *Webhooks) Deliveries(ctx context.Context, id string, input *WebhooksDel
 	return call[WebhooksDeliveriesOutput](ctx, r.client, "Webhooks.Deliveries", "GET", "/v1/webhooks/:id/deliveries", &id, input)
 }
 
+func (r *Webhooks) Redeliver(ctx context.Context, id string, input *WebhooksRedeliverInput) (*WebhooksRedeliverOutput, error) {
+	return call[WebhooksRedeliverOutput](ctx, r.client, "Webhooks.Redeliver", "POST", "/v1/webhooks/:id/deliveries/:deliveryId/redeliver", &id, input)
+}
+
 type Imports struct{ client *Client }
 
 func (r *Imports) Inspect(ctx context.Context, input *ImportsInspectInput) (*ImportsInspectOutput, error) {
@@ -638,6 +642,10 @@ type Server struct{ client *Client }
 
 func (r *Server) Get(ctx context.Context) (*ServerGetOutput, error) {
 	return call[ServerGetOutput](ctx, r.client, "Server.Get", "GET", "/v1/server", nil, nil)
+}
+
+func (r *Server) Inspect(ctx context.Context) (*ServerInspectOutput, error) {
+	return call[ServerInspectOutput](ctx, r.client, "Server.Inspect", "GET", "/v1/server/sending", nil, nil)
 }
 
 type Account struct{ client *Client }
