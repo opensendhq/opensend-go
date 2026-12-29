@@ -5,13 +5,13 @@ package opensend
 import "time"
 
 const (
-	Version         = "1.3.0"
+	Version         = "1.4.0"
 	SignatureHeader = "opensend-signature"
 )
 
 const (
 	packageName      = "opensend"
-	userAgent        = "opensend-go/1.3.0"
+	userAgent        = "opensend-go/1.4.0"
 	defaultBaseURL   = "https://api.opensend.sh"
 	apiKeyEnv        = "OPENSEND_API_KEY"
 	baseURLEnv       = "OPENSEND_API_URL"
@@ -81,6 +81,10 @@ var listFields = map[string][]string{
 	"Topics.List":            {"limit", "offset", "after", "before"},
 	"Suppressions.List":      {"limit", "cursor"},
 	"Inbound.List":           {"limit", "offset", "after", "before"},
+	"Inboxes.List":           {"limit", "offset", "after", "before"},
+	"Threads.List":           {"limit", "offset", "after", "before"},
+	"Threads.Emails":         {"limit", "offset", "after", "before"},
+	"Drafts.List":            {"limit", "offset", "after", "before"},
 	"Logs.List":              {"limit", "offset", "after", "before"},
 	"Members.List":           {"limit", "offset", "after", "before"},
 }
