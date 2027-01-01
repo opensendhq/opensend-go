@@ -370,11 +370,13 @@ type BroadcastsCreateOutput struct {
 	TopicID       *string                       `json:"topicId"`
 	Status        string                        `json:"status"`
 	PausedReason  *string                       `json:"pausedReason"`
+	PausedDetail  string                        `json:"pausedDetail"`
 	ScheduledAt   *string                       `json:"scheduledAt"`
 	SentAt        *string                       `json:"sentAt"`
 	Recipients    int64                         `json:"recipients"`
 	Delivered     int64                         `json:"delivered"`
 	Failed        int64                         `json:"failed"`
+	FailedDetail  string                        `json:"failedDetail"`
 	From          string                        `json:"from"`
 	ReplyTo       string                        `json:"replyTo"`
 	OpenTracking  bool                          `json:"openTracking"`
@@ -495,11 +497,13 @@ type BroadcastsUpdateOutput struct {
 	TopicID       *string                       `json:"topicId"`
 	Status        string                        `json:"status"`
 	PausedReason  *string                       `json:"pausedReason"`
+	PausedDetail  string                        `json:"pausedDetail"`
 	ScheduledAt   *string                       `json:"scheduledAt"`
 	SentAt        *string                       `json:"sentAt"`
 	Recipients    int64                         `json:"recipients"`
 	Delivered     int64                         `json:"delivered"`
 	Failed        int64                         `json:"failed"`
+	FailedDetail  string                        `json:"failedDetail"`
 	From          string                        `json:"from"`
 	ReplyTo       string                        `json:"replyTo"`
 	OpenTracking  bool                          `json:"openTracking"`
@@ -635,11 +639,13 @@ type BroadcastsEditOutput struct {
 	TopicID       *string                     `json:"topicId"`
 	Status        string                      `json:"status"`
 	PausedReason  *string                     `json:"pausedReason"`
+	PausedDetail  string                      `json:"pausedDetail"`
 	ScheduledAt   *string                     `json:"scheduledAt"`
 	SentAt        *string                     `json:"sentAt"`
 	Recipients    int64                       `json:"recipients"`
 	Delivered     int64                       `json:"delivered"`
 	Failed        int64                       `json:"failed"`
+	FailedDetail  string                      `json:"failedDetail"`
 	From          string                      `json:"from"`
 	ReplyTo       string                      `json:"replyTo"`
 	OpenTracking  bool                        `json:"openTracking"`
@@ -707,11 +713,13 @@ type BroadcastsSendOutput struct {
 	TopicID       *string                     `json:"topicId"`
 	Status        string                      `json:"status"`
 	PausedReason  *string                     `json:"pausedReason"`
+	PausedDetail  string                      `json:"pausedDetail"`
 	ScheduledAt   *string                     `json:"scheduledAt"`
 	SentAt        *string                     `json:"sentAt"`
 	Recipients    int64                       `json:"recipients"`
 	Delivered     int64                       `json:"delivered"`
 	Failed        int64                       `json:"failed"`
+	FailedDetail  string                      `json:"failedDetail"`
 	From          string                      `json:"from"`
 	ReplyTo       string                      `json:"replyTo"`
 	OpenTracking  bool                        `json:"openTracking"`
@@ -827,11 +835,13 @@ type BroadcastsDuplicateOutput struct {
 	TopicID       *string                          `json:"topicId"`
 	Status        string                           `json:"status"`
 	PausedReason  *string                          `json:"pausedReason"`
+	PausedDetail  string                           `json:"pausedDetail"`
 	ScheduledAt   *string                          `json:"scheduledAt"`
 	SentAt        *string                          `json:"sentAt"`
 	Recipients    int64                            `json:"recipients"`
 	Delivered     int64                            `json:"delivered"`
 	Failed        int64                            `json:"failed"`
+	FailedDetail  string                           `json:"failedDetail"`
 	From          string                           `json:"from"`
 	ReplyTo       string                           `json:"replyTo"`
 	OpenTracking  bool                             `json:"openTracking"`
@@ -895,11 +905,13 @@ type BroadcastsGetOutput struct {
 	TopicID       *string                    `json:"topicId"`
 	Status        string                     `json:"status"`
 	PausedReason  *string                    `json:"pausedReason"`
+	PausedDetail  string                     `json:"pausedDetail"`
 	ScheduledAt   *string                    `json:"scheduledAt"`
 	SentAt        *string                    `json:"sentAt"`
 	Recipients    int64                      `json:"recipients"`
 	Delivered     int64                      `json:"delivered"`
 	Failed        int64                      `json:"failed"`
+	FailedDetail  string                     `json:"failedDetail"`
 	From          string                     `json:"from"`
 	ReplyTo       string                     `json:"replyTo"`
 	OpenTracking  bool                       `json:"openTracking"`
@@ -980,11 +992,13 @@ type BroadcastsListOutputData struct {
 	TopicID       *string                         `json:"topicId"`
 	Status        string                          `json:"status"`
 	PausedReason  *string                         `json:"pausedReason"`
+	PausedDetail  string                          `json:"pausedDetail"`
 	ScheduledAt   *string                         `json:"scheduledAt"`
 	SentAt        *string                         `json:"sentAt"`
 	Recipients    int64                           `json:"recipients"`
 	Delivered     int64                           `json:"delivered"`
 	Failed        int64                           `json:"failed"`
+	FailedDetail  string                          `json:"failedDetail"`
 	From          string                          `json:"from"`
 	ReplyTo       string                          `json:"replyTo"`
 	OpenTracking  bool                            `json:"openTracking"`
@@ -6439,6 +6453,7 @@ type DomainsDNSOutput struct {
 	State        *string                      `json:"state"`
 	PublishedAt  *string                      `json:"publishedAt"`
 	Error        *string                      `json:"error"`
+	SetupURL     *string                      `json:"setupUrl"`
 }
 
 type DomainsDNSOutputCandidates struct {
@@ -8447,6 +8462,7 @@ type WorkspaceGetOutputPlan struct {
 	EndsAt          *string                       `json:"endsAt"`
 	Next            *WorkspaceGetOutputPlanNext   `json:"next"`
 	OnHold          *WorkspaceGetOutputPlanOnHold `json:"onHold"`
+	Owes            bool                          `json:"owes"`
 	ExtraEmailCents *float64                      `json:"extraEmailCents"`
 	StopsAtLimit    bool                          `json:"stopsAtLimit"`
 }
@@ -8549,6 +8565,7 @@ type WorkspaceUpdateOutputPlan struct {
 	EndsAt          *string                          `json:"endsAt"`
 	Next            *WorkspaceUpdateOutputPlanNext   `json:"next"`
 	OnHold          *WorkspaceUpdateOutputPlanOnHold `json:"onHold"`
+	Owes            bool                             `json:"owes"`
 	ExtraEmailCents *float64                         `json:"extraEmailCents"`
 	StopsAtLimit    bool                             `json:"stopsAtLimit"`
 }
@@ -8697,14 +8714,17 @@ type ServerGetOutputLimits struct {
 }
 
 type ServerInspectOutput struct {
-	Object       string                   `json:"object"`
-	Way          *string                  `json:"way"`
-	Running      *string                  `json:"running"`
-	Key          bool                     `json:"key"`
-	OpenEmailKey bool                     `json:"openEmailKey"`
-	Engine       bool                     `json:"engine"`
-	Domains      *int64                   `json:"domains"`
-	SMTP         *ServerInspectOutputSMTP `json:"smtp"`
+	Object          string                   `json:"object"`
+	Way             *string                  `json:"way"`
+	Running         *string                  `json:"running"`
+	Key             bool                     `json:"key"`
+	OpenEmailKey    bool                     `json:"openEmailKey"`
+	CloudflareToken bool                     `json:"cloudflareToken"`
+	AmazonSesKey    bool                     `json:"amazonSesKey"`
+	AmazonSesRegion *string                  `json:"amazonSesRegion"`
+	Engine          bool                     `json:"engine"`
+	Domains         *int64                   `json:"domains"`
+	SMTP            *ServerInspectOutputSMTP `json:"smtp"`
 }
 
 type ServerInspectOutputSMTP struct {
